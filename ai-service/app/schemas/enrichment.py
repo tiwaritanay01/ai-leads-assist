@@ -25,3 +25,4 @@ class EnrichmentResponse(BaseModel):
     contact_emails: List[str] = []
     contact_phones: List[str] = []
     contact_page_url: Optional[str] = None
+

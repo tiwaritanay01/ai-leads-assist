@@ -13,3 +13,4 @@ def get_ai_provider() -> BaseAIProvider:
     return MockAIProvider()
 
 __all__ = ["BaseAIProvider", "MockAIProvider", "OllamaProvider", "CloudAIProvider", "get_ai_provider"]
+

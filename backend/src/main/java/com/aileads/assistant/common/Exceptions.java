@@ -24,3 +24,4 @@ public class Exceptions {
         public UnauthorizedException(String message) { super(message); }
     }
 }
+

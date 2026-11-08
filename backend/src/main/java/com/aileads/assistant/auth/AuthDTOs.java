@@ -85,3 +85,4 @@ public class AuthDTOs {
         public String getRole() { return role; }
     }
 }
+

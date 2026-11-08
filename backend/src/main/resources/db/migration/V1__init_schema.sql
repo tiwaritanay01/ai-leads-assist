@@ -254,3 +254,4 @@ CREATE INDEX IF NOT EXISTS idx_leads_priority ON leads(qualification_priority);
 CREATE INDEX IF NOT EXISTS idx_leads_email ON leads(primary_email);
 CREATE INDEX IF NOT EXISTS idx_messages_recipient ON email_messages(recipient_email);
 CREATE INDEX IF NOT EXISTS idx_quotations_number ON quotations(quotation_number);
+

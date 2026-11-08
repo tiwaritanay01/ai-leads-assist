@@ -128,10 +128,11 @@ C:\dev\ai-leads-assistant/
 2. **Open Dashboard**: Visit `http://localhost:3000`
 3. **Log In**:
    - Email: `admin@studio-tiwari.dev`
-   - Password: `Admin@12345`
+   - Password: `Admin@123456`
 4. **Explore Workflows**:
    - Run a discovery campaign or upload a CSV in **Lead Discovery**.
    - Review technical observations and override scores in **AI Qualification**.
    - Formulate tailored pitches citing verified portfolio projects in **Outreach**.
    - Simulate inbound replies in **Inbox** to observe the automated follow-up circuit breaker.
    - Enter a client brief in **Quotations** and download a branded executive PDF proposal.
+

@@ -30,3 +30,4 @@ public class FollowUpController {
         return ResponseEntity.ok(ApiResponse.ok("Follow-up cancelled", followUpRepository.save(job)));
     }
 }
+

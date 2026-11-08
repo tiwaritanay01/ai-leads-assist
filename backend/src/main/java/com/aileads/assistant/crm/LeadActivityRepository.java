@@ -7,3 +7,4 @@ import java.util.List;
 public interface LeadActivityRepository extends JpaRepository<LeadActivity, Long> {
     List<LeadActivity> findByLeadOrderByTimestampDesc(Lead lead);
 }
+

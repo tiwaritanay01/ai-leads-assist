@@ -63,3 +63,4 @@ public class QuotationItem {
     public String getComplexity() { return complexity; }
     public void setComplexity(String complexity) { this.complexity = complexity; }
 }
+

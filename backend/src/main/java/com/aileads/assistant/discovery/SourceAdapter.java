@@ -6,3 +6,4 @@ public interface SourceAdapter {
     String getSourceType();
     List<DiscoveredLeadDto> discover(DiscoveryCampaign campaign);
 }
+

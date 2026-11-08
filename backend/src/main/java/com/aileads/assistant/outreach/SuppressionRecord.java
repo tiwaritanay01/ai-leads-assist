@@ -36,3 +36,4 @@ public class SuppressionRecord {
     public Instant getSuppressedAt() { return suppressedAt; }
     public void setSuppressedAt(Instant suppressedAt) { this.suppressedAt = suppressedAt; }
 }
+

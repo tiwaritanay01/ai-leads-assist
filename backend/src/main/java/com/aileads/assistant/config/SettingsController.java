@@ -45,3 +45,4 @@ public class SettingsController {
         return getSettings();
     }
 }
+

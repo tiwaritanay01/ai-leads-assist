@@ -8,7 +8,7 @@ spring:
     name: ai-leads-assistant-backend
 
   datasource:
-    url: ${DATABASE_URL:jdbc:h2:file:./data/leadsdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;AUTO_SERVER=TRUE}
+    url: ${DATABASE_URL:jdbc:h2:file:./data/leadsdb;DB_CLOSE_DELAY=-1}
     username: ${DATABASE_USERNAME:sa}
     password: ${DATABASE_PASSWORD:}
     driver-class-name: ${DATABASE_DRIVER:org.h2.Driver}
@@ -53,3 +53,4 @@ management:
     web:
       exposure:
         include: health,info
+

@@ -6,3 +6,4 @@ import java.util.Optional;
 public interface ProjectPortfolioRepository extends JpaRepository<ProjectPortfolio, Long> {
     Optional<ProjectPortfolio> findByTitle(String title);
 }
+

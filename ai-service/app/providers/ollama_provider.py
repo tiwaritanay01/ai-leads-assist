@@ -51,3 +51,4 @@ class OllamaProvider(BaseAIProvider):
             raw_text = resp.json().get("response", "{}")
             parsed = json.loads(raw_text)
             return schema.model_validate(parsed)
+

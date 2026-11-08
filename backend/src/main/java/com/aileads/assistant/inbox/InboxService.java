@@ -118,3 +118,4 @@ public class InboxService {
         return inboxRepository.save(thread);
     }
 }
+

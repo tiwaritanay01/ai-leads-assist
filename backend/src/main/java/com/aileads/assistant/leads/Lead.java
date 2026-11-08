@@ -150,3 +150,4 @@ public class Lead {
     public List<LeadActivity> getActivities() { return activities; }
     public void setActivities(List<LeadActivity> activities) { this.activities = activities; }
 }
+

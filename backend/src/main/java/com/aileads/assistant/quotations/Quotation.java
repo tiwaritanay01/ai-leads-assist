@@ -135,3 +135,4 @@ public class Quotation {
     public List<QuotationItem> getItems() { return items; }
     public void setItems(List<QuotationItem> items) { this.items = items; }
 }
+

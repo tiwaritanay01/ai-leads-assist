@@ -164,3 +164,4 @@ public class AiLeadsAssistantTests {
         Assertions.assertEquals("%PDF", pdfHeader, "Must be valid PDF document starting with %PDF");
     }
 }
+

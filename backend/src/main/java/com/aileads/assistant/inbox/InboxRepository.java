@@ -8,3 +8,4 @@ public interface InboxRepository extends JpaRepository<InboxThread, Long> {
     Optional<InboxThread> findByThreadId(String threadId);
     List<InboxThread> findAllByOrderByLastMessageTimestampDesc();
 }
+

@@ -15,3 +15,4 @@ class ClassificationResponse(BaseModel):
     reasoning: str
     requires_pause_followup: bool
     suggested_reply_draft: str
+

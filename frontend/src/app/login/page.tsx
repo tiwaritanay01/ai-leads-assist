@@ -10,7 +10,7 @@ export default function LoginPage() {
   const router = useRouter();
   const { login } = useAuth();
   const [email, setEmail] = useState('admin@studio-tiwari.dev');
-  const [password, setPassword] = useState('Admin@12345');
+  const [password, setPassword] = useState('Admin@123456');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -86,7 +86,7 @@ export default function LoginPage() {
             <div>
               <span className="font-semibold text-gray-300">Default Credentials:</span>
               <br />
-              <code className="text-blue-300">admin@studio-tiwari.dev</code> / <code className="text-blue-300">Admin@12345</code>
+              <code className="text-blue-300">admin@studio-tiwari.dev</code> / <code className="text-blue-300">Admin@123456</code>
             </div>
           </div>
 

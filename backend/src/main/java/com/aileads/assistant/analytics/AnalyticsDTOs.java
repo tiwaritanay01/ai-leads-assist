@@ -47,3 +47,4 @@ public class AnalyticsDTOs {
         public void setPriorityDistribution(Map<String, Long> priorityDistribution) { this.priorityDistribution = priorityDistribution; }
     }
 }
+

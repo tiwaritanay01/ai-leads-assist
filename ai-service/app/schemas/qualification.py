@@ -30,3 +30,4 @@ class QualificationResponse(BaseModel):
     outreach_angle: str
     missing_information: List[str]
     confidence: str  # "HIGH", "MEDIUM", "LOW"
+

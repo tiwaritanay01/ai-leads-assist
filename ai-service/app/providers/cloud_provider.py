@@ -62,3 +62,4 @@ class CloudAIProvider(BaseAIProvider):
             raw_text = resp.json()["choices"][0]["message"]["content"]
             parsed = json.loads(raw_text)
             return schema.model_validate(parsed)
+

@@ -7,3 +7,4 @@ public interface GmailTokenRepository extends JpaRepository<GmailTokenRecord, Lo
     Optional<GmailTokenRecord> findByUserEmail(String userEmail);
     Optional<GmailTokenRecord> findFirstByConnectedTrue();
 }
+

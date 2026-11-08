@@ -58,3 +58,4 @@ public class OutreachController {
         return ResponseEntity.ok(ApiResponse.ok("Recipient added to suppression list", null));
     }
 }
+

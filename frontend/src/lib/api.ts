@@ -356,3 +356,4 @@ export const api = {
   getSettings: () => request<any>('/settings'),
   updateSettings: (s: any) => request<any>('/settings', { method: 'PUT', body: JSON.stringify(s) }),
 };
+

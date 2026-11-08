@@ -11,3 +11,4 @@ public class AiLeadsAssistantApplication {
         SpringApplication.run(AiLeadsAssistantApplication.class, args);
     }
 }
+

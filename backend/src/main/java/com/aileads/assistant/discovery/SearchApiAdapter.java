@@ -100,3 +100,4 @@ public class SearchApiAdapter implements SourceAdapter {
         return results.subList(0, limit);
     }
 }
+

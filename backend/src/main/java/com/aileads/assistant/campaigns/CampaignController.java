@@ -39,3 +39,4 @@ public class CampaignController {
         return ResponseEntity.ok(ApiResponse.ok("Campaign status updated", campaignRepository.save(campaign)));
     }
 }
+

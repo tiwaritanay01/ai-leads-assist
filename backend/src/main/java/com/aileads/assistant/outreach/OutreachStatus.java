@@ -8,3 +8,4 @@ public enum OutreachStatus {
     FAILED,
     SUPPRESSED
 }
+

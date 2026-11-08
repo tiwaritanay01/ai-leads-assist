@@ -27,7 +27,7 @@ This document provides complete instructions for running **AI Leads Assistant** 
    - **Frontend Dashboard**: [http://localhost:3000](http://localhost:3000)
    - **Backend REST API**: [http://localhost:8080/api/v1](http://localhost:8080/api/v1)
    - **AI Microservice**: [http://localhost:8000/docs](http://localhost:8000/docs)
-   - **Default Admin Account**: `admin@studio-tiwari.dev` / `Admin@12345`
+   - **Default Admin Account**: `admin@studio-tiwari.dev` / `Admin@123456`
 
 ---
 
@@ -143,3 +143,4 @@ You can deploy the full application with high availability across managed servic
 - [x] Gmail OAuth or Mock mode sends emails within 5/day limit
 - [x] Inbound response classification triggers follow-up cancellation
 - [x] AI quotation generator produces rate-card calculations and binary PDF downloads
+

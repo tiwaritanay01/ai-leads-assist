@@ -90,3 +90,4 @@ tests/test_ai_service.py::test_inbox_classification PASSED
 ✓ Generating static pages (18/18)
 All 18 routes compiled with zero TypeScript or Linting errors.
 ```
+

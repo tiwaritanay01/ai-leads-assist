@@ -22,3 +22,4 @@ class OutreachResponse(BaseModel):
     call_to_action: str
     signature: str
     full_email_body: str
+

@@ -169,3 +169,4 @@ class MockAIProvider(BaseAIProvider):
 
         # Fallback empty model instantiation
         return schema.model_construct()
+

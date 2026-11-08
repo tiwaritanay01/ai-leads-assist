@@ -83,3 +83,4 @@ public class InboxThread {
     public Instant getLastMessageTimestamp() { return lastMessageTimestamp; }
     public void setLastMessageTimestamp(Instant lastMessageTimestamp) { this.lastMessageTimestamp = lastMessageTimestamp; }
 }
+

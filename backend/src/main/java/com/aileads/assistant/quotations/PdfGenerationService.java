@@ -226,3 +226,4 @@ public class PdfGenerationService {
         table.addCell(cell);
     }
 }
+

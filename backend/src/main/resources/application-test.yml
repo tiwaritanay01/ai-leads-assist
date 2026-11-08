@@ -18,3 +18,4 @@ app:
   email-policy:
     default-daily-limit: 5
     default-mode: DRAFT_ONLY
+

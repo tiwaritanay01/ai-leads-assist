@@ -19,3 +19,4 @@ public interface QuotationRepository extends JpaRepository<Quotation, Long> {
     @Query("SELECT COALESCE(SUM(q.totalAmount), 0) FROM Quotation q WHERE q.status IN ('APPROVED', 'SENT', 'REVIEW_REQUIRED')")
     BigDecimal sumPipelineValue();
 }
+

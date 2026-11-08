@@ -21,3 +21,4 @@ public interface EmailMessageRepository extends JpaRepository<EmailMessage, Long
     @Query("SELECT COUNT(m) FROM EmailMessage m WHERE m.status = :status AND m.recipientEmail LIKE %:domain% AND m.sentAt >= :since")
     long countSentToDomainSince(@Param("status") OutreachStatus status, @Param("domain") String domain, @Param("since") Instant since);
 }
+

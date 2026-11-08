@@ -35,3 +35,4 @@ public interface LeadRepository extends JpaRepository<Lead, Long> {
 
     long countByLeadStatus(LeadStatus status);
 }
+

@@ -141,3 +141,4 @@ class QuotationExtractor:
             assumptions=assumptions,
             clarifying_questions=questions
         )
+

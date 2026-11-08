@@ -67,3 +67,4 @@ public class LeadEvidence {
     public Instant getObservedAt() { return observedAt; }
     public void setObservedAt(Instant observedAt) { this.observedAt = observedAt; }
 }
+

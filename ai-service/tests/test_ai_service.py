@@ -140,3 +140,4 @@ def test_quotation_extraction():
     assert any("payment" in n for n in module_names)
     assert len(data["suggested_milestones"]) == 4
     assert len(data["exclusions"]) > 0
+

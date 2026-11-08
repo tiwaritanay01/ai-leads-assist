@@ -6,3 +6,4 @@ import java.util.Optional;
 public interface ServiceOfferingRepository extends JpaRepository<ServiceOffering, Long> {
     Optional<ServiceOffering> findByName(String name);
 }
+

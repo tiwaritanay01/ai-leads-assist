@@ -10,3 +10,4 @@ public interface FollowUpRepository extends JpaRepository<FollowUpJob, Long> {
     List<FollowUpJob> findByLeadAndStatus(Lead lead, FollowUpJob.FollowUpStatus status);
     List<FollowUpJob> findAllByOrderByScheduledForAsc();
 }
+

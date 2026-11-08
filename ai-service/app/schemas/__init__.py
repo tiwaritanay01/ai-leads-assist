@@ -11,3 +11,4 @@ __all__ = [
     "ClassificationRequest", "ClassificationResponse",
     "QuotationExtractionRequest", "QuotationExtractionResponse", "QuotationScopeModule", "MilestoneProposal"
 ]
+

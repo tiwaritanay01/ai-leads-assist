@@ -35,3 +35,4 @@ class QuotationExtractionResponse(BaseModel):
     potential_risks: List[str]
     assumptions: List[str]
     clarifying_questions: List[str]
+

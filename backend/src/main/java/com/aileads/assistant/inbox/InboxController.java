@@ -38,3 +38,4 @@ public class InboxController {
         return ResponseEntity.ok(ApiResponse.ok(inboxService.markAsRead(id)));
     }
 }
+

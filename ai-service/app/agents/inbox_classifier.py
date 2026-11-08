@@ -108,3 +108,4 @@ class InboxClassifier:
             requires_pause_followup=True,
             suggested_reply_draft="Hi,\n\nThank you for your reply! Could you clarify how you would prefer to proceed?\n\nBest regards,\nTanay Tiwari"
         )
+

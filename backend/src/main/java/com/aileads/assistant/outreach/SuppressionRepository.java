@@ -7,3 +7,4 @@ public interface SuppressionRepository extends JpaRepository<SuppressionRecord, 
     boolean existsByEmail(String email);
     Optional<SuppressionRecord> findByEmail(String email);
 }
+

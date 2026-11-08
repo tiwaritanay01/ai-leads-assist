@@ -14,3 +14,4 @@ class BaseAIProvider(ABC):
     async def generate_structured(self, prompt: str, schema: Type[T], system_prompt: Optional[str] = None) -> T:
         """Generate structured JSON adhering to a Pydantic schema."""
         pass
+
