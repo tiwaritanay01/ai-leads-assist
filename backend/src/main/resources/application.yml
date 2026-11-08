@@ -1,0 +1,55 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: ai-leads-assistant-backend
+
+  datasource:
+    url: ${DATABASE_URL:jdbc:h2:file:./data/leadsdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;AUTO_SERVER=TRUE}
+    username: ${DATABASE_USERNAME:sa}
+    password: ${DATABASE_PASSWORD:}
+    driver-class-name: ${DATABASE_DRIVER:org.h2.Driver}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+    access-token-expiration-ms: 3600000 # 1 hour
+    refresh-token-expiration-ms: 604800000 # 7 days
+  
+  ai-service:
+    base-url: ${AI_SERVICE_URL:http://localhost:8001}
+    timeout-seconds: 15
+
+  email-policy:
+    default-daily-limit: ${OUTREACH_DAILY_LIMIT:5}
+    max-daily-limit: 50
+    default-followup-interval-days: 3
+    max-followups: 2
+    default-mode: ${OUTREACH_SENDING_MODE:DRAFT_ONLY} # DRAFT_ONLY, MANUAL_APPROVAL, AUTHORIZED_AUTO
+
+  google:
+    client-id: ${GOOGLE_CLIENT_ID:mock-google-client-id}
+    client-secret: ${GOOGLE_CLIENT_SECRET:mock-google-client-secret}
+    redirect-uri: ${GOOGLE_REDIRECT_URI:http://localhost:8080/api/v1/integrations/google/callback}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
