@@ -268,10 +268,6 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
     const res = await fetch(url, { ...options, headers });
     const data = await res.json();
     if (!res.ok) {
-      if (res.status === 401 && typeof window !== 'undefined' && !window.location.pathname.startsWith('/login')) {
-        removeToken();
-        window.location.href = '/login';
-      }
       throw new Error(data.message || `Request failed with status ${res.status}`);
     }
     return data.data !== undefined ? data.data : data;

@@ -27,7 +27,6 @@ export default function OverviewPage() {
   const [loading, setLoading] = useState(true);
 
   const loadData = async () => {
-    if (typeof window !== 'undefined' && !localStorage.getItem('token')) return;
     setLoading(true);
     try {
       const [ov, leadsRes] = await Promise.all([

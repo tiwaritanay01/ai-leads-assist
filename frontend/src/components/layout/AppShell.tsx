@@ -53,14 +53,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [quota, setQuota] = useState({ sent: 0, limit: 5 });
 
   useEffect(() => {
-    if (pathname === '/login' || pathname === '/register') return;
-
-    const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null;
-    if (!token) {
-      window.location.href = '/login';
-      return;
-    }
-
     api.getGoogleStatus()
       .then((st) => setGmailConnected(st.connected))
       .catch(() => setGmailConnected(true));
@@ -69,11 +61,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       .then((ov) => setQuota((prev) => ({ ...prev, sent: ov.outreachSent })))
       .catch(() => {});
   }, [pathname]);
-
-  // Auth pages bypass shell
-  if (pathname === '/login' || pathname === '/register') {
-    return <main>{children}</main>;
-  }
 
   return (
     <div className="flex h-screen bg-[#090b0e] text-[#f3f4f6] overflow-hidden">
@@ -133,30 +120,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           {sidebarOpen ? (
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 truncate">
-                <div className="w-7 h-7 rounded-full bg-indigo-600/30 border border-indigo-500/50 flex items-center justify-center text-xs font-semibold text-indigo-300">
+                <div className="w-7 h-7 rounded-full bg-blue-600/30 border border-blue-500/50 flex items-center justify-center text-xs font-semibold text-blue-300">
                   TT
                 </div>
                 <div className="truncate">
-                  <div className="text-xs font-medium text-gray-200 truncate">{user?.fullName || 'Tanay Tiwari'}</div>
-                  <div className="text-[10px] text-gray-400 truncate">{user?.email || 'admin@studio-tiwari.dev'}</div>
+                  <div className="text-xs font-medium text-gray-200 truncate">Tanay Tiwari</div>
+                  <div className="text-[10px] text-blue-400 font-mono truncate">In-House Studio Lead</div>
                 </div>
               </div>
-              <button
-                onClick={logout}
-                className="text-gray-400 hover:text-red-400 p-1 rounded hover:bg-gray-800"
-                title="Log out"
-              >
-                <LogOut size={15} />
-              </button>
+              <div className="w-2 h-2 rounded-full bg-emerald-400" title="Studio Session Active" />
             </div>
           ) : (
-            <button
-              onClick={logout}
-              className="w-full flex justify-center text-gray-400 hover:text-red-400 py-1"
-              title="Log out"
-            >
-              <LogOut size={16} />
-            </button>
+            <div className="w-full flex justify-center py-1">
+              <div className="w-2 h-2 rounded-full bg-emerald-400" title="Studio Session Active" />
+            </div>
           )}
         </div>
       </aside>
