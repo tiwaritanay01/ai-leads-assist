@@ -53,6 +53,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [quota, setQuota] = useState({ sent: 0, limit: 5 });
 
   useEffect(() => {
+    if (pathname === '/login' || pathname === '/register') return;
+
+    const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null;
+    if (!token) {
+      window.location.href = '/login';
+      return;
+    }
+
     api.getGoogleStatus()
       .then((st) => setGmailConnected(st.connected))
       .catch(() => setGmailConnected(true));
