@@ -1,0 +1,46 @@
+services:
+  - type: web
+    name: ai-leads-ai-service
+    runtime: python
+    plan: free
+    autoDeploy: true
+    rootDir: ai-service
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.0"
+      - key: HUB_DATA_DIR
+        value: /tmp/hub-data
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: SENDER_EMAIL
+        sync: false
+      - key: GMAIL_APP_PASSWORD
+        sync: false
+      - key: SENDER_NAME
+        value: Tanay Tiwari
+      - key: PORTFOLIO_URL
+        value: https://github.com/tiwaritanay01
+
+  - type: web
+    name: ai-leads-frontend
+    runtime: node
+    plan: free
+    autoDeploy: true
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    startCommand: npx next start -p $PORT
+    envVars:
+      - key: NODE_VERSION
+        value: "20.18.0"
+      - key: NEXT_PUBLIC_AI_SERVICE_URL
+        fromService:
+          type: web
+          name: ai-leads-ai-service
+          property: host

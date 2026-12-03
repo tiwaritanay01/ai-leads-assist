@@ -30,6 +30,12 @@ backend/target/
 *.ipr
 *.iws
 
+# Database & Local State
+*.db
+*.db-wal
+*.db-shm
+ai-service/data/
+
 # Environment variables
 .env
 .env.local

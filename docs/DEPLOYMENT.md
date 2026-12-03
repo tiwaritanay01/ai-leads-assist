@@ -26,7 +26,7 @@ This document provides complete instructions for running **AI Leads Assistant** 
 4. Access endpoints:
    - **Frontend Dashboard**: [http://localhost:3000](http://localhost:3000)
    - **Backend REST API**: [http://localhost:8080/api/v1](http://localhost:8080/api/v1)
-   - **AI Microservice**: [http://localhost:8000/docs](http://localhost:8000/docs)
+   - **AI Microservice**: [http://localhost:8001/docs](http://localhost:8001/docs)
    - **Default Admin Account**: `admin@studio-tiwari.dev` / `Admin@123456`
 
 ---
@@ -37,7 +37,7 @@ This document provides complete instructions for running **AI Leads Assistant** 
 ```bash
 cd C:\dev\ai-leads-assistant\ai-service
 py -m pip install -r requirements.txt
-py -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+py -m uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload
 ```
 Test with pytest:
 ```bash
@@ -101,7 +101,7 @@ You can deploy the full application with high availability across managed servic
 1. Deploy `ai-service` using its `Dockerfile` or Python runtime.
 2. Set Environment Variables:
    ```env
-   PORT=8000
+   PORT=8001
    AI_PROVIDER=gemini (or mock)
    GEMINI_API_KEY=<your-key>
    ```
@@ -121,17 +121,26 @@ You can deploy the full application with high availability across managed servic
    GOOGLE_CLIENT_SECRET=<optional-oauth-client-secret>
    ```
 
-### Step 4: Next.js Frontend (Vercel)
-1. Connect Git repository on [Vercel](https://vercel.com).
-2. Set Root Directory to `frontend`.
-3. Set Build Settings:
-   - Framework Preset: `Next.js`
-   - Build Command: `npm run build`
-4. Set Environment Variable:
-   ```env
-   NEXT_PUBLIC_API_BASE_URL=https://<your-backend>.onrender.com/api/v1
-   ```
-5. Deploy.
+### Step 4: Single-Platform Auto-Deploy
+Use **Render** (`render.yaml`) as the single platform for both `ai-leads-ai-service` and `ai-leads-frontend` — both services have `autoDeploy: true` enabled and redeploy automatically on every `git push`.
+
+---
+
+## 3B. One-Click Render Blueprint (`render.yaml`) — Standalone Python + Next.js
+
+If you want `ai-service` and `/agent-hub` running in the cloud while your desktop is asleep (no Java backend required):
+
+1. Push `C:\dev\ai-leads-assistant` to a private GitHub repository.
+2. In the [Render Dashboard](https://dashboard.render.com), click **New + -> Blueprint** and select your repository.
+3. Render reads [`render.yaml`](../render.yaml) and creates two services:
+   - `ai-leads-ai-service` (FastAPI Python service with `/health` check)
+   - `ai-leads-frontend` (Next.js frontend automatically wired to `ai-leads-ai-service` via `NEXT_PUBLIC_AI_SERVICE_URL`)
+4. When prompted for `sync: false` secrets in Render, enter:
+   - `GROQ_API_KEY` and/or `GEMINI_API_KEY` / `OPENROUTER_API_KEY`
+   - `SENDER_EMAIL` and `GMAIL_APP_PASSWORD` (for Gmail SMTP sending)
+5. **Important Notes for Render Free Tier:**
+   - Render's free web services sleep after ~15 minutes of inactivity, and `/tmp/hub-data` resets on redeploy/restart.
+   - To keep drafts and quotas persistent across deploys, upgrade `ai-leads-ai-service` to a Starter plan with a **Render Persistent Disk** mounted at `/var/data` and set `HUB_DATA_DIR=/var/data`.
 
 ---
 

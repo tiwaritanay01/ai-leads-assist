@@ -24,13 +24,15 @@ import {
   Mail,
   ShieldCheck,
   CheckCircle2,
-  ChevronRight
+  ChevronRight,
+  Cpu
 } from 'lucide-react';
 import { useAuth } from '@/lib/auth-context';
 import { api } from '@/lib/api';
 
 const NAV_ITEMS = [
   { label: 'Overview', href: '/', icon: LayoutDashboard },
+  { label: 'Agent Hub & Outreach', href: '/agent-hub', icon: Cpu },
   { label: 'Lead Discovery', href: '/discovery', icon: Compass },
   { label: 'All Leads', href: '/leads', icon: Users },
   { label: 'AI Qualification', href: '/qualification', icon: Sparkles },

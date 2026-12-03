@@ -1,3 +1,4 @@
+from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from .config import settings
@@ -11,11 +12,26 @@ from .agents.qualifier import LeadQualifier
 from .agents.outreach_generator import OutreachGenerator
 from .agents.inbox_classifier import InboxClassifier
 from .agents.quotation_extractor import QuotationExtractor
+from .api.agent_hub import router as agent_hub_router, ensure_omniroute_registered, seed_env_credentials
+from .services.outreach_queue import outreach_queue
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    outreach_queue.recover_stale_sending()
+    seed_env_credentials()
+    try:
+        await ensure_omniroute_registered()
+    except Exception:
+        pass
+    yield
+
 
 app = FastAPI(
     title="AI Leads Assistant — AI Microservice",
     description="Microservice powering website enrichment, lead qualification, outreach copy, inbox classification, and quotation extraction.",
-    version="1.0.0"
+    version="1.0.0",
+    lifespan=lifespan,
 )
 
 app.add_middleware(
@@ -25,6 +41,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(agent_hub_router)
 
 # Instantiate agents
 enricher = WebsiteEnricher()

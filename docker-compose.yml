@@ -26,9 +26,9 @@ services:
     container_name: leads_ai_service
     restart: unless-stopped
     ports:
-      - "8000:8000"
+      - "8001:8001"
     environment:
-      - PORT=8000
+      - PORT=8001
       - AI_PROVIDER=mock
       - GEMINI_API_KEY=${GEMINI_API_KEY:-}
       - OPENAI_API_KEY=${OPENAI_API_KEY:-}
@@ -55,7 +55,7 @@ services:
       - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/ai_leads_assistant
       - SPRING_DATASOURCE_USERNAME=postgres
       - SPRING_DATASOURCE_PASSWORD=postgrespassword
-      - AI_SERVICE_URL=http://ai-service:8000
+      - AI_SERVICE_URL=http://ai-service:8001
       - JWT_SECRET=${JWT_SECRET:-404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
       - GMAIL_MOCK_MODE=${GMAIL_MOCK_MODE:-true}
       - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID:-}

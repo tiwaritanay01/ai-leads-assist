@@ -3,7 +3,7 @@
 ## Base URLs
 - **Production Backend**: `https://api.leads.studio-tiwari.dev/api/v1`
 - **Local Spring Boot API**: `http://localhost:8080/api/v1`
-- **FastAPI AI Microservice**: `http://localhost:8000`
+- **FastAPI AI Microservice**: `http://localhost:8001`
 
 ---
 
